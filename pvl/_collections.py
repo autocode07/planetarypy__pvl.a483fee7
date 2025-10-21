@@ -235,8 +235,6 @@ class OrderedMultiDict(dict, MutableMapping):
             return []
 
     def popitem(self):
-        if not self:
-            raise KeyError('popitem(): %s is empty' % type(self).__name__)
 
         key, _ = item = self.__items.pop()
         values = dict_getitem(self, key)
