@@ -52,6 +52,7 @@ class ItemsView(MappingView):
             yield item
 
     def __getitem__(self, index):
+        """TODO: Implement this function"""
         return self._mapping[index]
 
 
