@@ -117,9 +117,6 @@ class OrderedMultiDict(dict, MutableMapping):
     def __iter__(self):
         return iter(self.__items)
 
-    def __len__(self):
-        return len(self.__items)
-
     def __eq__(self, other):
         if not isinstance(other, type(self)):
             return False
@@ -189,12 +186,6 @@ class OrderedMultiDict(dict, MutableMapping):
     def clear(self):
         dict_clear(self)
         self.__items = []
-
-    def discard(self, key):
-        try:
-            del self[key]
-        except KeyError:
-            pass
 
     def append(self, key, value):
         """Adds a (name, value) pair, doesn't overwrite the value if it already
